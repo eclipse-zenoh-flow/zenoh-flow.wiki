@@ -20,6 +20,7 @@ The values accepted are listed [here](https://docs.rs/serde_yaml/latest/serde_ya
 - null,
 - a boolean,
 - a number,
+- a sequence (e.g. array),
 - a nested object,
 - an enum variant (through a tag).
 
