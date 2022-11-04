@@ -9,24 +9,12 @@ The following dependencies are required:
 - (optional) Python 3: https://www.python.org/downloads/
 
 
-## Building Zenoh-Flow
-
-```bash
-$ git clone https://github.com/eclipse-zenoh/zenoh-flow
-$ cd zenoh-flow
-$ cargo build --release --all-targets
-```
-
-This will produce two executables:
-1. `zenoh-flow-daemon`: a background process that will execute your data flow.
-2. `zfctl`: a command line tool to interact with Zenoh-Flow daemons.
-
-
 ## Configuring and starting Zenoh
 
 Zenoh-Flow uses Zenoh under the hood for the interactions between Zenoh-Flow daemons and the command
 line tool. To make these interactions possible, at least one Zenoh router in your network must have
-a storage subscribing on specific key expressions.
+a storage subscribing on specific key expressions. So before building Zenoh-Flow let us start a
+Zenoh router.
 
 The following configuration satisfies these requirements:
 
@@ -57,15 +45,28 @@ Put this in, for instance, `$HOME/.config/zenoh/zenoh.json` and then open a term
 Zenoh:
 
 ```bash
-$ zenohd -c $HOME/.config/zenoh/zenoh.json
+zenohd -c $HOME/.config/zenoh/zenoh.json
 ```
 
 (Optional) If you want to see additional logging information you can prepend the previous command
 with `RUST_LOG=debug`.
 
 ```bash
-$ RUST_LOG=debug zenohd -c $HOME/.config/zenoh/zenoh.json
+RUST_LOG=debug zenohd -c $HOME/.config/zenoh/zenoh.json
 ```
+
+
+## Building Zenoh-Flow
+
+```bash
+git clone https://github.com/eclipse-zenoh/zenoh-flow \
+&& cd zenoh-flow \
+&& cargo build --release --all-targets
+```
+
+This will produce two executables:
+1. `zenoh-flow-daemon`: a background process that will execute your data flow.
+2. `zfctl`: a command line tool to interact with Zenoh-Flow daemons.
 
 
 ## Configuring and starting a Zenoh-Flow daemon
@@ -98,12 +99,12 @@ contains:
 ```
 
 :warning: **You need to make sure that (i) the path of `zenoh_config` and (ii) the value
-for the `endpoints` key are correct.** :warning:
+for the `endpoints` key are correct.**
 
 Once the values are correct you can open a new terminal and start a Zenoh-Flow daemon:
 
 ```bash
-$ ./target/release/zenoh-flow-daemon -c ./zenoh-flow/zenoh-flow-daemon/etc/runtime.yaml
+./target/release/zenoh-flow-daemon -c ./zenoh-flow/zenoh-flow-daemon/etc/runtime.yaml
 ```
 
 :warning: If you want to start several Zenoh-Flow daemons on the same host, you need to create as
@@ -139,7 +140,7 @@ contains:
 Assuming that you started everything on the same machine, you can open a terminal and enter:
 
 ```bash
-$ ./target/release/zfctl list runtimes
+./target/release/zfctl list runtimes
 ```
 
 Which should output something similar to this:
