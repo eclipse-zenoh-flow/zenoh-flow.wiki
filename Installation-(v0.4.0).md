@@ -6,7 +6,7 @@ The following dependencies are required:
 - git
 - Rust: https://www.rust-lang.org/tools/install
 - Zenoh: https://zenoh.io/docs/getting-started/installation/
-- (optional) Python 3: https://www.python.org/downloads/
+- (optional -- for Zenoh-Flow Python bindings) Python 3: https://www.python.org/downloads/
 
 
 ## Configuring and starting Zenoh
@@ -154,3 +154,12 @@ Which should output something similar to this:
 ```
 
 If you do have this output then you now have a working installation of Zenoh-Flow and your machine!
+
+## (Optional) Zenoh-Flow Python
+
+If you would like to implement your nodes in Python instead of Rust, you have to perform additional
+steps that are detailed here: https://github.com/ZettaScaleLabs/zenoh-flow-python/tree/wip/0.4
+
+In short, you need to:
+- compile the specific wrappers we created,
+- tell Zenoh-Flow about these wrappers via an "extension" file.
