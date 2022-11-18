@@ -92,7 +92,7 @@ contains:
 ```json
 {
     "listen":{
-        "endpoints":["tcp/0.0.0.0:7887"],
+        "endpoints":["tcp/0.0.0.0:7997"],
     },
     "mode":"peer",
 }
