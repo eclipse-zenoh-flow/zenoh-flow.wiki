@@ -234,7 +234,7 @@ In case it was not obvious :wink:, to create a Sink two traits must be implement
 - Sink: how to create an instance of the Sink.
 - Node: the implementation of an iteration, the method Zenoh-Flow will call in a loop.
 
-Below is our proposed implementation of the Operator node, greetings-maker. Notice how we provide
+Below is our proposed implementation of the Sink node, file-writer. Notice how we provide
 the same ids from the YAML description in the calls to `inputs.take("in")`.
 
 ```rust
