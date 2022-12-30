@@ -302,7 +302,7 @@ of node has a dedicated section. For our example, the declaration can look like 
 
 ```yaml
 vars:
-    BASE_DIR: todo!
+    BASE_DIR: file://todo!
 
 
 sources:
