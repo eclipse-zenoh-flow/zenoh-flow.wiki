@@ -2,7 +2,8 @@
 
 * [Installation](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Installation-(v0.4.0))
 * [Getting started](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Getting-started-(v0.4.0))
-* Data flow
+* Descriptor
+  * [Vars](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Vars-(v0.4.0))
   * [Configuration](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Configuration-(v0.4.0))
 * Nodes
   * [Source](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Source-(v0.4.0))
