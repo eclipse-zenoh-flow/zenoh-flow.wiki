@@ -82,9 +82,9 @@ impl Source for MySource {
         // The `Outputs` are encapsulated `flume::Senders` that were created by Zenoh-Flow. It is
         // a HashMap whose keys match what was defined in the descriptor file.
         mut outputs: Outputs,
-    ) -> Result<Option<Arc<dyn Node>>> {
+    ) -> Result<Self> {
         let output = outputs.take("output").expect("No output named 'output' found");
-        Ok(Some(Arc::new(RandomSource { output })))
+        Ok(MySource { output })
     }
 }
 ```
