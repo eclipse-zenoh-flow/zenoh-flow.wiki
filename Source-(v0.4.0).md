@@ -7,6 +7,38 @@ language you favor:
 - a shared library (Rust)
 - a script (Python)
 
+For Zenoh-Flow to be able to load our Source, it must be accompanied by a descriptor.
+
+## Descriptor
+
+The content of the descriptor is relatively straight-forward, it must specify:
+1. an id (for display purposes),
+1. _[optional]_ some configuration,
+1. _[optional]_ some vars,
+1. its output(s) --- i.e. the data it will produce,
+1. an uri --- i.e. where to find its actual implementation,
+1. some tags --- i.e. "requirements" expressing what is needed on the daemon to run this Source.
+
+Below is a descriptor fit for the code we are going to write next:
+
+```yaml
+id: my-source
+
+configuration:
+  value: not-used
+
+vars:
+  FOO: not-used
+
+outputs:
+  - id: output
+    type: String
+
+uri: file:///absolute/path/to/the/implementation
+
+tags: []
+```
+
 ## Shared library
 
 Assuming you want to create a Source called `my-source`, enter the following in a terminal:
