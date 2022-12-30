@@ -324,7 +324,8 @@ sinks:
 specifically, string replacement). Every time Zenoh-Flow encounters two pairs of curly braces, also
 as known as _mustache_, it will replace them with the value associated with the variable enclosed
 inside. Thus, for the above declaration, every occurrence of `{{ BASE_DIR }}` will be replaced with
-`todo!`.
+`todo!`. See this [page](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Vars-(v0.4.0)) for more 
+information.
 
 To complete our application descriptor we need to specify how the nodes are connected: the links
 that exist. A link connects an `Output` port to an `Input` port that are of the _same type_.
