@@ -15,12 +15,16 @@ Assuming you want to create a Source called `my-source`, enter the following in 
 cargo new --lib my-source
 ```
 
-Modify the `Cargo.toml` to add these dependencies:
+Modify the `Cargo.toml` to add these dependencies and tell rustc that you want a library that can
+be dynamically loaded:
 
 ```toml
 [dependencies]
 async-trait = "0.1.50"  # Zenoh-Flow’s nodes traits are asynchronous
 zenoh-flow = { git = "https://github.com/ZettaScaleLabs/zenoh-flow.git", branch = "dev/v0.4.0" }
+
+[lib]
+crate-type=["cdylib"]
 ```
 
 ⚠️ _Once we release 0.4.0 on crates.io, the Zenoh-Flow dependency will simply be `zenoh-flow =
