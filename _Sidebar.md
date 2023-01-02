@@ -5,6 +5,8 @@
 * Descriptor
   * [Vars](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Vars-(v0.4.0))
   * [Configuration](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Configuration-(v0.4.0))
+  * Data flow
+    * [Mapping](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Mapping)
 * Nodes
   * [Source](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Source-(v0.4.0))
   * [Operator](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Operator-(v0.4.0))
