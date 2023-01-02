@@ -13,7 +13,6 @@ id: my-first-flow
 # (optional)
 vars:
   BASE_PATH: /home/zenoh/my-first-flow/nodes
-  DLL_EXTENSION: so
   
 # (optional)
 configuration:
@@ -21,15 +20,15 @@ configuration:
   
 sources:
 - id: foo
-  descriptor: "file://{{ BASE_PATH }}/foo/target/debug/libfoo.{{ DLL_EXTENSION }}"
+  descriptor: "file://{{ BASE_PATH }}/foo.yml"
     
 operators:
 - id: bar
-  descriptor: "file://{{ BASE_PATH }}/bar/target/debug/libbar.{{ DLL_EXTENSION }}"
+  descriptor: "file://{{ BASE_PATH }}/bar.yml"
     
 sinks:
 - id: baz
-  descriptor: "file://{{ BASE_PATH }}/baz/target/debug/libbaz.{{ DLL_EXTENSION }}"
+  descriptor: "file://{{ BASE_PATH }}/baz.yml"
     
 links:
 - from:
