@@ -1,14 +1,57 @@
+In Zenoh-Flow, an Operator processes data, received from Sources or other Operators, and forwards
+the results of this processing to Sinks or other Operators. An Operator is typically where one would
+write the core of their business logic. For instance, in an object detection pipeline, a Source
+would fetch the images while the actual detection would be done in an Operator.
 
-In Zenoh-Flow, an Operator processes data, received from Sources or other Operators, and forwards the results of this processing to Sinks or other Operators. An Operator is typically where one would write the core of their business logic. For instance, in an object detection pipeline, a Source would fetch the images while the actual detection would be done in an Operator.
-
-There are — for now — two ways to create a Source in Zenoh-Flow, depending on the programming
+There are — for now — two ways to create a Operator in Zenoh-Flow, depending on the programming
 language you favor:
 - a shared library (Rust)
 - a script (Python)
 
+For Zenoh-Flow to be able to load our Operator, it must be accompanied by a descriptor.
+
+## Descriptor
+
+The content of the descriptor is relatively straight-forward, it must specify:
+1. an id (for display purposes),
+1. _[optional]_ some [configuration](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Configuration-(v0.4.0)),
+1. _[optional]_ some [vars](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Vars-(v0.4.0)),
+1. its input(s) --- i.e. the data it requires,
+1. its output(s) --- i.e. the data it will produce,
+1. an uri --- i.e. where to find its actual implementation.
+
+Below is a descriptor fit for the code we are going to write next:
+
+```yaml
+id: my-operator
+
+# This configuration is not used and serves as an example.
+configuration:
+  value: not-used
+
+# This vars section is not used and serves as an example.
+vars:
+  FOO: not-used
+  
+inputs:
+  - id: input
+    type: String
+
+outputs:
+  - id: output
+    type: String
+
+# Linux:
+uri: file:///absolute/path/to/the/implementation/libmy_operator.so
+# MacOS:
+# uri: file:///absolute/path/to/the/implementation/libmy_operator.dylib
+# Windows:
+# uri: file:///absolute/path/to/the/implementation/my_operator.dll
+```
+
 ## Shared library
 
-Assuming you want to create a Source called `my-operator`, enter the following in a terminal:
+Assuming you want to create an Operator called `my-operator`, enter the following in a terminal:
 
 ```
 cargo new --lib my-operator
@@ -39,8 +82,8 @@ use zenoh_flow::prelude::*;
 
 // MyOperator is where you implement your business' logic.
 //
-// `Input` and `Output` are structures provided by Zenoh-Flow through which you, respectively, receive data from
-// upstream nodes and send data to donwstream nodes.
+// `Input` and `Output` are structures provided by Zenoh-Flow through which you, respectively,
+// receive data from upstream nodes and send data to donwstream nodes.
 //
 // The way to pass an `Output` and an `Input` is through its Constructor --- see below.
 //
@@ -70,10 +113,10 @@ impl Node for MyOperator {
 }
 
 #[async_trait]
-impl Operator for MySource {
+impl Operator for MyOperator {
     async fn new(
         // The `context` provides information about the Zenoh-Flow daemon on which the generated
-        // node MySource will be executed.
+        // node MyOperator will be executed.
         context: Context,
         // The `configuration`(1) is a re-export of `serde_json::Value`(2). It behaves as a
         // dictionary and allows accessing configuration variables defined in the descriptor.
