@@ -8,6 +8,7 @@
 * Nodes
   * [Source](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Source-(v0.4.0))
   * [Operator](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Operator-(v0.4.0))
+  * [Sink](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Sink-(v0.4.0))
 
 
 
