@@ -4,8 +4,8 @@ example would be the temperature and the humidity captured by a sensor.
 
 There are — for now — two ways to create a Source in Zenoh-Flow, depending on the programming
 language you favor:
-- a shared library (Rust)
-- a script (Python)
+- A shared library (Rust).
+- A script (Python).
 
 For Zenoh-Flow to be able to load our Source, it must be accompanied by a descriptor.
 
@@ -13,20 +13,21 @@ For Zenoh-Flow to be able to load our Source, it must be accompanied by a descri
 
 The content of the descriptor is relatively straight-forward, it must specify:
 1. an id (for display purposes),
-1. _[optional]_ some configuration,
-1. _[optional]_ some vars,
+1. _[optional]_ some [configuration](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Configuration-(v0.4.0)),
+1. _[optional]_ some [vars](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Vars-(v0.4.0)),
 1. its output(s) --- i.e. the data it will produce,
-1. an uri --- i.e. where to find its actual implementation,
-1. some tags --- i.e. "requirements" expressing what is needed on the daemon to run this Source.
+1. an uri --- i.e. where to find its actual implementation.
 
 Below is a descriptor fit for the code we are going to write next:
 
 ```yaml
 id: my-source
 
+# This configuration is not used and serves as an example.
 configuration:
   value: not-used
 
+# This vars section is not used and serves as an example.
 vars:
   FOO: not-used
 
@@ -35,8 +36,6 @@ outputs:
     type: String
 
 uri: file:///absolute/path/to/the/implementation
-
-tags: []
 ```
 
 ## Shared library
