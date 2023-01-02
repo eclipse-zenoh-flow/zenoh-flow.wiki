@@ -35,7 +35,12 @@ outputs:
   - id: output
     type: String
 
-uri: file:///absolute/path/to/the/implementation
+# Linux:
+uri: file:///absolute/path/to/the/implementation/libmy_source.so
+# MacOS:
+# uri: file:///absolute/path/to/the/implementation/libmy_source.dylib
+# Windows:
+# uri: file:///absolute/path/to/the/implementation/my_source.dll
 ```
 
 ## Shared library
