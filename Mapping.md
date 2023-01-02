@@ -38,4 +38,4 @@ The ids are given to the nodes in the data flow descriptor. The names are given 
 their respective configuration file.
 
 :warning: _All nodes that are absent from the mapping will run, by default, on the randomly selected
-daemon!_.
+daemon!_
