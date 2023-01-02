@@ -1,5 +1,3 @@
-# Data flow descriptor
-
 The data flow descriptor tells Zenoh-Flow how to _deploy_ the application. It provides the following
 information:
 - which nodes are involved and where to find their descriptors,
