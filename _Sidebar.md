@@ -5,8 +5,14 @@
 * Descriptor
   * [Vars](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Vars-(v0.4.0))
   * [Configuration](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Configuration-(v0.4.0))
-  * Data flow
-    * [Mapping](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Mapping)
+  * [Data flow](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Data-flow-descriptor)
+    * Nodes declaration
+      * [Sources](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Data-flow-descriptor#sources)
+      * [Operators](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Data-flow-descriptor#operators)
+      * [Sinks](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Data-flow-descriptor#sinks)
+    * [Links](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Data-flow-descriptor#links)
+    * [Mapping](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Data-flow-descriptor#mapping)
+
 * Node Implementation
   * [Source](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Source-(v0.4.0))
   * [Operator](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Operator-(v0.4.0))
