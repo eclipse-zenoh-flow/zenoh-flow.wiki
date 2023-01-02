@@ -37,11 +37,11 @@ inputs:
     type: String
 
 # Linux:
-uri: file:///absolute/path/to/the/implementation/libmy_operator.so
+uri: file:///absolute/path/to/the/implementation/libmy_sink.so
 # MacOS:
-# uri: file:///absolute/path/to/the/implementation/libmy_operator.dylib
+# uri: file:///absolute/path/to/the/implementation/libmy_sink.dylib
 # Windows:
-# uri: file:///absolute/path/to/the/implementation/my_operator.dll
+# uri: file:///absolute/path/to/the/implementation/my_sink.dll
 ```
 
 ## Shared library
