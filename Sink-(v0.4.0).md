@@ -107,7 +107,7 @@ impl Node for MySink {
 impl Sink for MySink {
     async fn new(
         // The `context` provides information about the Zenoh-Flow daemon on which the generated
-        // node MyOperator will be executed.
+        // node MySink will be executed.
         context: Context,
         // The `configuration`(1) is a re-export of `serde_json::Value`(2). It behaves as a
         // dictionary and allows accessing configuration variables defined in the descriptor.
