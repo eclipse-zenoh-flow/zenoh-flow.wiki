@@ -4,14 +4,14 @@
 * [Getting started](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Getting-started-(v0.4.0))
 * Descriptor
   * [Data flow](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Data-flow-descriptor)
-    * (optional) [Vars](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Data-flow-descriptor#vars)
-    * (optional) [Configuration](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Data-flow-descriptor#configuration)
+    * (optional) [Vars](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Data-flow-descriptor#optional-vars)
+    * (optional) [Configuration](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Data-flow-descriptor#optional-configuration)
     * Nodes declaration
       * [Sources](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Data-flow-descriptor#sources)
       * [Operators](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Data-flow-descriptor#operators)
       * [Sinks](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Data-flow-descriptor#sinks)
     * [Links](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Data-flow-descriptor#links)
-    * (optional) [Mapping](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Data-flow-descriptor#mapping)
+    * (optional) [Mapping](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Data-flow-descriptor#optional-mapping)
   * Nodes
 
 
