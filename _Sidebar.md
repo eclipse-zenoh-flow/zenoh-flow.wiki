@@ -17,6 +17,7 @@
     * (optional) [Configuration](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Node-descriptor#optional-configuration)
     * [Inputs and/or Outputs](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Node-descriptor#inputs-and-outputs)
     * [URI](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Node-descriptor#uri)
+  * [Composite Operator](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Composite-operator)
 
 
 * Node Implementation
