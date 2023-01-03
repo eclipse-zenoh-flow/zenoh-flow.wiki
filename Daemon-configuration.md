@@ -11,7 +11,7 @@ To run, a Zenoh-Flow needs the following information:
 - `path`: reserved for later usage, it is unused now.
 
 - `extensions`: the path where the daemon can find the extensions files required to run nodes
-  implemented in a programming language other than Rust (namely Python).
+  implemented in a programming language other than Rust (namely [Python][Zenoh-Flow-Python]).
 
 - `zenoh_config`: where and how the daemon can connect to a running zenohd.
 
@@ -31,3 +31,4 @@ worker_pool_size: 4
 ```
 
 [Mapping]: https://github.com/eclipse-zenoh/zenoh-flow/wiki/Data-flow-descriptor#optional-mapping 
+[Zenoh-Flow-Python]: https://github.com/ZettaScaleLabs/zenoh-flow-python
