@@ -1,7 +1,9 @@
 # v0.4.0
 
 * [Installation](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Installation-(v0.4.0))
+
 * [Getting started](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Getting-started-(v0.4.0))
+
 * Descriptor
   * [Data flow descriptor](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Data-flow-descriptor)
     * (optional) [Vars](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Data-flow-descriptor#optional-vars)
@@ -19,12 +21,12 @@
     * [URI](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Node-descriptor#uri)
   * [Composite Operator](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Composite-operator)
 
-
 * Node Implementation
   * [Source](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Source-(v0.4.0))
   * [Operator](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Operator-(v0.4.0))
   * [Sink](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Sink-(v0.4.0))
 
+* [Daemon configuration](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Daemon-configuration)
 
 * Advanced
   * [Vars](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Vars-(v0.4.0))
