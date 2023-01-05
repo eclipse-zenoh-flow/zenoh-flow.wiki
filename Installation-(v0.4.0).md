@@ -163,3 +163,16 @@ steps that are detailed here: https://github.com/ZettaScaleLabs/zenoh-flow-pytho
 In short, you need to:
 - compile the specific wrappers we created,
 - tell Zenoh-Flow about these wrappers via an "extension" file.
+
+## Get nightly releases
+
+If you are not interested in building Zenoh Flow, and you are running an apt-based system (i.e., Debian or Ubuntu),
+you can add the nightly APT repository and install Zenoh Flow with your package manager.
+
+```
+echo "deb [trusted=yes] https://download.eclipse.org/zenoh/zenoh-flow/debian-repo/nightly/ /" | sudo tee -a /etc/apt/sources.list.d/zenoh-flow.list > /dev/null
+sudo apt update
+sudo apt install zenoh-flow-daemon zfctl
+```
+
+Then you can start the daemon with `zenoh-flow-daemon`.
