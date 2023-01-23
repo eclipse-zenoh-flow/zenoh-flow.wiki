@@ -1,4 +1,15 @@
-Zenoh-Flow is, for now, built from sources.
+## Table of contents
+
+1. [Requirements](#requirements)
+1. [Building](#building)
+    1. [From source](#from-source)
+    1. [APT](#apt)
+1. [Starting Zenoh-Flow](#starting-zenoh-flow)
+    1. [Zenoh plugin](#zenoh-plugin)
+    1. [Standalone daemon](#standalone-daemon)
+1. [Interacting with Zenoh-Flow: `zfctl`](#interacting-with-zenoh-flow-zfctl)
+
+----
 
 ## Requirements
 
@@ -9,85 +20,119 @@ The following dependencies are required:
 - (optional -- for Zenoh-Flow Python bindings) Python 3: https://www.python.org/downloads/
 
 
-## Configuring and starting Zenoh
+## Building
 
-Zenoh-Flow uses Zenoh under the hood for the interactions between Zenoh-Flow daemons and the command
-line tool. To make these interactions possible, at least one Zenoh router in your network must have
-a storage subscribing on specific key expressions. So before building Zenoh-Flow let us start a
-Zenoh router.
+Unless you are running a Debian-based distribution of Linux, you will need to build Zenoh-Flow from source. The available APT packages are detailed after.
 
-The following configuration satisfies these requirements:
+### From source
+
+```shell
+$ git clone https://github.com/eclipse-zenoh/zenoh-flow
+$ cd zenoh-flow
+$ cargo build --release --all-targets
+```
+
+This will produce the following:
+1. `zenoh-flow-daemon`: _(executable)_ the standalone Zenoh-Flow daemon.
+1. `zfctl`: _(executable)_ a command line tool to interact with Zenoh-Flow daemons.
+1. `zplugin_zenoh_flow`: the plugin version of Zenoh-Flow that a Zenoh router can load. The actual name and extension of this artefact will change according to your operating system (e.g. `libzplugin_zenoh_flow.so` on a Linux machine).
+1. `cargo-zenoh-flow`: _(executable)_ a command line tool to help you create your nodes by generating boilerplate code. Alternatively, you can install it through cargo, running the command: `cargo install cargo-zenoh-flow --version 0.4.0-alpha.1`.
+
+If you would like to implement your nodes in Python instead (or, in addition) of Rust, you have to perform additional steps that are detailed here: https://github.com/eclipse-zenoh/zenoh-flow-python
+
+### APT
+
+You can add the nightly APT repository and install Zenoh-Flow directly from your packet manager.
+
+```
+$ echo "deb [trusted=yes] https://download.eclipse.org/zenoh/zenoh-flow/debian-repo/nightly/ /" | sudo tee -a /etc/apt/sources.list.d/zenoh-flow.list > /dev/null
+$ sudo apt update
+```
+
+To install all available packages you can execute:
+
+```
+$ sudo apt install zenoh-flow-daemon zfctl zenoh-plugin-zenoh-flow zenoh-flow-plugin-python
+```
+
+The `cargo-zenoh-flow` command line tool can still be installed through `cargo`:
+
+```
+$ cargo install cargo-zenoh-flow --version 0.4.0-alpha.1
+```
+
+## Starting Zenoh-Flow
+
+Before we can start a Zenoh-Flow runtime we need to configure, at least, one Zenoh router _in the network_ to store Zenoh-Flow related information.
+
+For that, add the following JSON snippet to the router's configuration **under the `storage_manager` plugin section**:
 
 ```json
-{
-    "listen":{
-        "endpoints":["tcp/0.0.0.0:7887"]
+"storages": {
+    "zfrpc": {
+        "key_expr": "zf/runtime/**",
+        "volume": "memory"
     },
-    "plugins_search_dirs":["/usr/lib/"],
-    "plugins": {
-        "storage_manager": {
-            "storages": {
-                "zfrpc": {
-                    "key_expr":"zf/runtime/**",
-                    "volume": "memory",
-                },
-                "zf":{
-                    "key_expr":"zenoh-flow/**",
-                    "volume": "memory",
-                }
-            }
-        }
+    "zf": {
+        "key_expr": "zenoh-flow/**",
+        "volume": "memory"
     }
 }
 ```
 
-Put this in, for instance, `$HOME/.config/zenoh/zenoh.json` and then open a terminal and start
-Zenoh:
+The `"volume": "memory"` lines specify that the data published under the key expressions will be stored in RAM and thus "forgotten" once the Zenoh router is stopped.
 
-```bash
-zenohd -c $HOME/.config/zenoh/zenoh.json
+Having clarified this point, we can now start a Zenoh-Flow runtime. There are two ways of launching one: as a _standalone daemon_ or as a _Zenoh plugin_.
+
+Launching Zenoh-Flow as a standalone daemon relaxes the constraint on the presence of the Zenoh router: the daemon only needs access to a Zenoh router that exposes the correct storage, but both do not have to run on the same host.
+
+Launching Zenoh-Flow as a Zenoh plugin requires less configuration: Zenoh and Zenoh-Flow's configurations are merged into one file.
+
+To try out Zenoh-Flow we recommend running it as a plugin for this last reason.
+
+### Zenoh plugin
+
+Two steps must be performed to launch Zenoh-Flow as a Zenoh plugin:
+1. Configure the Zenoh router to load the Zenoh-Flow plugin.
+1. Move the Zenoh-Flow plugin shared library to a location that the Zenoh router will search.
+
+:bulb: A complete configuration can be accessed [here](https://github.com/eclipse-zenoh/zenoh-flow/blob/master/zenoh-flow-plugin/etc/zenoh-zf-plugin.json). This configuration also sets up the router to store Zenoh-Flow related information using the memory storage.
+
+To configure a Zenoh router to load the Zenoh-Flow plugin, add the following JSON lines to its configuration **under the `plugins` sections**:
+
+```json
+"zenoh_flow": {
+    "required": true,
+    "path": "/etc/zenoh-flow",
+    "pid_file": "/var/zenoh-flow/runtime.pid",
+    "extensions": "/etc/zenoh-flow/extensions.d",
+    "worker_pool_size": 4
+}
 ```
 
-(Optional) If you want to see additional logging information you can prepend the previous command
-with `RUST_LOG=debug`.
+Where to move the Zenoh-Flow plugin shared library depends on the configuration of your Zenoh router and the value associated with the key `plugins_search_dirs`. Hence, one would either need to (a) move the shared library to one of the listed folders, or (b) add the path where the library is located to the `plugins_search_dirs`.
 
-```bash
-RUST_LOG=debug zenohd -c $HOME/.config/zenoh/zenoh.json
+Below we specify that the shared libraries of plugins can be found in either `/usr/lib/` or `/home/zenoh/zenoh-flow/target/release/`.
+
+```json
+"plugins_search_dirs": ["/usr/lib/", "/home/zenoh/zenoh-flow/target/release/"],
 ```
 
+The last remaining step is to launch the Zenoh router that will in turn launch the Zenoh-Flow plugin:
 
-## Building Zenoh-Flow
-
-```bash
-git clone https://github.com/eclipse-zenoh/zenoh-flow \
-&& cd zenoh-flow \
-&& cargo build --release --all-targets
+```shell
+$ zenohd -c <path_to_the_json_configuration>
 ```
 
-This will produce two executables:
-1. `zenoh-flow-daemon`: a background process that will execute your data flow.
-2. `zfctl`: a command line tool to interact with Zenoh-Flow daemons.
+Great! A Zenoh-Flow runtime is now active. To interact with it, we provide the command line tool [`zfctl`](#-interacting-with-zenoh-flow-zfctl).
 
+### Standalone daemon
 
-## Configuring and starting a Zenoh-Flow daemon
+To launch Zenoh-Flow as a standalone daemon two steps are required:
+1. Specify how it interacts with a Zenoh infrastructure.
+1. Specify its runtime configuration.
 
-In the Zenoh-Flow git repository you cloned, there is the file
-`zenoh-flow/zenoh-flow-daemon/etc/runtime.yaml` which contains the following:
-
-```yaml
-    name: zenoh-flow-daemon-0
-    pid_file: /var/zenoh-flow/runtime.pid
-    path: /etc/zenoh-flow
-    extensions: /etc/zenoh-flow/extensions.d
-    zenoh_config: /etc/zenoh-flow/zenoh-daemon.json
-    worker_pool_size: 4
-```
-
-:warning: The line `zenoh_config: /etc/zenoh-flow/zenoh-daemon.json` tells the daemon where to
-locate the configuration file that tells it where and how to connect to a Zenoh router.
-
-We provide a file in the same folder `zenoh-flow/zenoh-flow-daemon/etc/zenoh-daemon.json` that
-contains:
+To specify how the daemon will interact with a Zenoh infrastructure, we provide the following JSON configuration [file](https://github.com/eclipse-zenoh/zenoh-flow/blob/0.4.0-alpha.1/zenoh-flow-daemon/etc/zenoh-daemon.json):
 
 ```json
 {
@@ -98,49 +143,54 @@ contains:
 }
 ```
 
-:warning: **You need to make sure that (i) the path of `zenoh_config` and (ii) the value
-for the `endpoints` key are correct.**
+In short, it specifies that the daemon can be contacted on `0.0.0.0:7997` (via TCP) and that it is acting as a `peer`. More information on how to configure a Zenoh application can be found on Zenoh's documentation.
 
-Once the values are correct you can open a new terminal and start a Zenoh-Flow daemon:
+To specify the runtime configuration of the daemon, we provide the following YAML [configuration](https://github.com/eclipse-zenoh/zenoh-flow/blob/0.4.0-alpha.1/zenoh-flow-daemon/etc/runtime.yaml):
 
-```bash
-./target/release/zenoh-flow-daemon -c ./zenoh-flow/zenoh-flow-daemon/etc/runtime.yaml
+```yaml
+    name: zenoh-flow-daemon-0
+    pid_file: /var/zenoh-flow/runtime.pid
+    path: /etc/zenoh-flow
+    extensions: /etc/zenoh-flow/extensions.d
+    zenoh_config: /etc/zenoh-flow/zenoh-daemon.json
+    worker_pool_size: 4
 ```
 
-:warning: If you want to start several Zenoh-Flow daemons on the same host, you need to create as
-many `runtime.yaml` configuration files and, for each, you need to at least change the `name` key.
-If you do not provide any `name` in the configuration file, Zenoh-Flow will by default take the
-value of the `$HOST` environment variable.
+The line `zenoh_config: /etc/zenoh-flow/zenoh-daemon.json` tells the daemon where to locate the configuration file we created just before, specifying how it interacts with a Zenoh infrastructure.
 
+Assuming the values are correct, you can open a new terminal and start a Zenoh-Flow daemon:
 
-## Configuring and starting `zfctl`
+```shell
+$ ./target/release/zenoh-flow-daemon -c ./zenoh-flow/zenoh-flow-daemon/etc/runtime.yaml
+```
 
-Let us preface this section by saying that _you do not need_ to have a Zenoh-Flow daemon running on
-the same host as `zfctl`.
+:warning: If you want to start several Zenoh-Flow daemons on the same host, you need to create as many `runtime.yaml` configuration files and, for each, you need to, at least, change the `name` key. If you do not provide any `name` in the configuration file, Zenoh-Flow will by default take the value of the `$HOST` environment variable.
 
-The command-line tool `zfctl` is meant to be used by _client devices_ to interact with Zenoh-Flow
-daemons through Zenoh. So the only requirement is for `zfctl` to be able to talk to a Zenoh router
-that is connected to some Zenoh-Flow daemons and that was configured with the correct storages (see
-the section "Configuring and starting Zenoh").
+To interact with it, we provide the command line tool [`zfctl`](#-interacting-with-zenoh-flow-zfctl).
 
-To connect `zfctl` to Zenoh, we provide the file `zenoh-flow/zfctl/.config/zfctl-zenoh.json` that
-contains:
+## Interacting with Zenoh-Flow: `zfctl`
+
+Let us preface this section by saying that _you do not need_ to have a Zenoh-Flow daemon running on the same host as `zfctl`.
+
+The command-line tool `zfctl` is meant to be used by _client devices_ to interact with Zenoh-Flow daemons through Zenoh. Hence, the only requirement is for `zfctl` to be able to talk to a Zenoh router that is connected to some Zenoh-Flow runtime(s).
+
+To connect to a Zenoh infrastructure, `zfctl` needs to know where to look. This is achieved through a configuration [file](https://github.com/eclipse-zenoh/zenoh-flow/blob/0.4.0-alpha.1/zfctl/.config/zfctl-zenoh.json):
 
 ```json
 {
     "connect":{
-        "endpoints":["tcp/0.0.0.0:7887"],
+        "endpoints":["tcp/127.0.0.1:7447"]
     },
     "mode":"client",
 }
 ```
 
-:warning: **Check that the value for the `endpoints` key is correct.**
+The above configuration assumes that a Zenoh peer or router is listening on port `7447` on the same host.
 
-Assuming that you started everything on the same machine, you can open a terminal and enter:
+Assuming that every component is in place and that they are able to communicate (i.e. a Zenoh storage is set to receive and send Zenoh-Flow related information, a Zenoh-Flow runtime is running, `zfctl` can communicate with the two), then you can open a terminal and enter:
 
-```bash
-./target/release/zfctl list runtimes
+```shell
+$ ./target/release/zfctl list runtimes
 ```
 
 Which should output something similar to this:
@@ -153,26 +203,4 @@ Which should output something similar to this:
 +--------------------------------------+----------------------+--------+
 ```
 
-If you do have this output then you now have a working installation of Zenoh-Flow and your machine!
-
-## (Optional) Zenoh-Flow Python
-
-If you would like to implement your nodes in Python instead of Rust, you have to perform additional
-steps that are detailed here: https://github.com/ZettaScaleLabs/zenoh-flow-python/tree/wip/0.4
-
-In short, you need to:
-- compile the specific wrappers we created,
-- tell Zenoh-Flow about these wrappers via an "extension" file.
-
-## Get nightly releases
-
-If you are not interested in building Zenoh Flow, and you are running an apt-based system (i.e., Debian or Ubuntu),
-you can add the nightly APT repository and install Zenoh Flow with your package manager.
-
-```
-echo "deb [trusted=yes] https://download.eclipse.org/zenoh/zenoh-flow/debian-repo/nightly/ /" | sudo tee -a /etc/apt/sources.list.d/zenoh-flow.list > /dev/null
-sudo apt update
-sudo apt install zenoh-flow-daemon zfctl
-```
-
-Then you can start the daemon with `zenoh-flow-daemon`.
+If you do have this output then you now have a working installation of Zenoh-Flow!
