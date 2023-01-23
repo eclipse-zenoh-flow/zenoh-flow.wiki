@@ -1,14 +1,4 @@
-Now that you have a working installation, let us create our first Zenoh-Flow application.
-
-As is traditional in computer science, we will start with a simple "Hello, World!": we read a chain of characters and replace "World" in the previous sentence with what we read. For instance, if we read "Alice" our application should produce: "Hello, Alice!".
-
-This example is a perfect opportunity to illustrate a key element of Zenoh-Flow: applications are meant to run as _background processes_. It is not recommended to run a GUI or TUI in a Zenoh-Flow application.
-
----
-
-:technologist: The files and code excerpts written below are available in the Zenoh-Flow examples [repository](https://github.com/ZettaScaleLabs/zenoh-flow-examples/tree/0.4.x).
-
----
+:technologist: The files and code excerpts written below are available in the Zenoh-Flow examples [repository](https://github.com/ZettaScaleLabs/zenoh-flow-examples/tree/0.4.x/getting-started).
 
 ## Table of contents
 
@@ -19,6 +9,15 @@ This example is a perfect opportunity to illustrate a key element of Zenoh-Flow:
     3. [Sink: file-writer](#sink-file-writer)
 1. [Application descriptor](#application-descriptor)
 1. [Starting the data flow](#starting-the-data-flow)
+
+----
+
+Now that you have a working installation, let us create our first Zenoh-Flow application.
+
+As is traditional in computer science, we will start with a simple "Hello, World!": we read a chain of characters and replace "World" in the previous sentence with what we read. For instance, if we read "Alice" our application should produce: "Hello, Alice!".
+
+This example is a perfect opportunity to illustrate a key element of Zenoh-Flow: applications are meant to run as _background processes_. It is not recommended to run a GUI or TUI in a Zenoh-Flow application.
+
 
 ## Bill of Materials
 
