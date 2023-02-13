@@ -45,7 +45,7 @@ If you would like to implement your nodes in Python instead (or, in addition) of
 You can add the nightly APT repository and install Zenoh-Flow directly from your packet manager.
 
 ```
-$ echo "deb [trusted=yes] https://download.eclipse.org/zenoh/zenoh-flow/debian-repo/nightly/ /" | sudo tee -a /etc/apt/sources.list.d/zenoh-flow.list > /dev/null
+$ echo "deb [trusted=yes] https://download.eclipse.org/zenoh/zenoh-flow/debian-repo/0.4.0-alpha.1/ /" | sudo tee -a /etc/apt/sources.list.d/zenoh-flow.list > /dev/null
 $ sudo apt update
 ```
 
