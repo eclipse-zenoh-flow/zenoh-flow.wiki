@@ -111,3 +111,8 @@ links:
 
 ```
 
+
+That's all, so from now on it is possible to retrieve data from Zenoh inside a flow without needing to write specific sources and sinks, but instead leverage the built-in ones provided by Zenoh-Flow.
+
+
+*Note: In the future more builtin Source/Sink could be added (i.e., DDS, ROS, ROS 2, ...)* 
