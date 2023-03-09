@@ -1,6 +1,7 @@
 # master
 
 * [Built-in Sources and Sinks](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Built-in-sources-sinks)
+* [Node descriptors](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Node-descriptors-(master))
 
 # v0.4.0
 
