@@ -52,7 +52,7 @@ $ sudo apt update
 To install all available packages you can execute:
 
 ```
-$ sudo apt install zfctl zenoh-plugin-zenoh-flow zenoh-flow-plugin-python
+$ sudo apt install zfctl zenoh-plugin-zenoh-flow zenoh-flow-plugin-python zenoh-plugin-storage-manager
 ```
 
 The `cargo-zenoh-flow` command line tool can still be installed through `cargo`:
