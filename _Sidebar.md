@@ -2,7 +2,7 @@
 
 * [Built-in Sources and Sinks](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Built-in-sources-sinks)
 * [Node descriptors](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Node-descriptors-(master))
-
+* [Shared Memory](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Shared-memory)
 # v0.4.0
 
 * [Installation](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Installation-(v0.4.0))
