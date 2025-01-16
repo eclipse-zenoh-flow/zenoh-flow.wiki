@@ -1,6 +1,6 @@
 * [Installation](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Home)
 
-<!-- * [Getting started](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Getting-started) -->
+* [Getting started](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Getting-started)
 
 <!-- * Descriptor -->
 <!--   * [Data flow descriptor](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Data-flow-descriptor) -->
