@@ -50,7 +50,7 @@ The above command will name that Daemon `alice`.
 Then check that you can query it by running:
 
 ```shell
-./target/release/zfctl daemon status alice
+./target/release/zfctl daemon list
 ```
 
 If you see an output similar to this:
