@@ -24,6 +24,6 @@
 <!--   * [Operator](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Operator) -->
 <!--   * [Sink](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Sink) -->
 
-<!-- * Advanced -->
-<!--   * [Vars](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Vars) -->
+* Advanced
+  * [Vars](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Vars)
 <!--   * [Configuration](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Configuration) -->
