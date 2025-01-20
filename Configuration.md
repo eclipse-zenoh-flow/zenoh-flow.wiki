@@ -1,6 +1,20 @@
-Zenoh-Flow allows passing values from the different descriptor files to the node. These values are defined in the `configuration` part of the descriptor, each value being associated to a key. The main advantage of the configuration is that it allows modifying the behavior of a node without having to modify the code.
+**Table of Contents**
 
-When coupled with the Composition (TBD Wiki + Link), it is possible to write different configurations at different levels that target the same keys.
+- [Declaration](#declaration)
+  - [Data flow descriptor _(global outer + inner)_](#data-flow-descriptor-_global-outer--inner_)
+- ["global outer" configuration section](#global-outer-configuration-section)
+  - [-](#-)
+- ["composite outer" configuration section](#composite-outer-configuration-section)
+  - [-](#--1)
+  - [Hierarchy](#hierarchy)
+    - [Example](#example)
+  - [Usage (TBD)](#usage-tbd)
+    - [Rust](#rust)
+    - [Python](#python)
+
+----
+
+Zenoh-Flow allows passing values from the different descriptor files to the implementation of a node. These values are defined in the `configuration` part of the descriptor, each value being associated to a key. The main advantage of the configuration is that it allows modifying the behaviour of a node without having to modify the code.
 
 This page aims at explaining (i) how to write a Configuration and (ii) the hierarchy Zenoh-Flow enforces when several configurations target the same keys.
 
@@ -22,7 +36,7 @@ The values accepted are listed [here](https://docs.rs/serde_yaml/latest/serde_ya
 - a number,
 - a sequence (e.g. array),
 - a nested object,
-- an enum variant (through a tag).
+- an enumeration variant (through a tag).
 
 Note that any and all configuration sections are **optional**.
 
@@ -133,13 +147,13 @@ The hierarchy enforced by Zenoh-Flow is as follows:
 
 > global inner > global outer > composite inner > composite outer > leaf
 
-There are two main "aspects" in this hierarchy:
+There are two main aspects in this hierarchy:
 1. global > composite > leaf,
 2. inner > outer.
 
-The rationale behind 1. is that nodes (the leaves) can be developed separately from the data flows they will be running in. What this means is that, potentially, the person creating the data flow will not have access to the descriptor of the node and thus will not be able to modify its configuration. Hence, the leaf must be at the bottom of the hierarchy. Similar reasoning leads to having the composite above the leaf and below the global.
+The rationale behind 1. is that nodes (the leaves) can be developed separately from the data flows they will be running in. What this means is that, potentially, the developer creating the data flow will not have access to the descriptor of the node and thus will not be able to modify its configuration. Hence, the leaf must be at the bottom of the hierarchy. Similar reasoning leads to having the composite above the leaf and below the global.
 
-The rationale behind 2. is the ability to apply a configuration to all nodes (through the "outer") and to specialize it to a restricted few (through the "inner").
+The rationale behind 2. is the ability to apply a configuration to all nodes (through the "outer") and to specialise a restricted few (through the "inner").
 
 ### Example
 
@@ -201,9 +215,3 @@ baz: "composite-outer"
 buzz: "composite-inner"
 quux: "leaf"
 ```
-
-## Usage (TBD)
-
-### Rust
-
-### Python

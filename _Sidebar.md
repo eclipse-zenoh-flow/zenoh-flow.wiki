@@ -26,4 +26,4 @@
 
 * Advanced
   * [Vars](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Vars)
-<!--   * [Configuration](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Configuration) -->
+  * [Configuration](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Configuration)
