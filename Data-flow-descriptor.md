@@ -1,96 +1,165 @@
-## Table of contents
+**Table of Contents**
 
-1. [(optional) Vars](#optional-vars)
-1. [(optional) Configuration](#optional-configuration)
-1. [Sources](#sources)
-1. [Operators](#operators)
-1. [Sinks](#sinks)
-1. [Links](#links)
-1. [(optional) Mapping](#optional-mapping)
-    1. [No mapping: single, randomly-selected, daemon](#no-mapping-single-randomly-selected-daemon)
-    1. [Name-based mapping](#name-based-mapping)
+- [(optional) Vars](#optional-vars)
+- [(optional) Configuration](#optional-configuration)
+- [Sources](#sources)
+- [Operators](#operators)
+- [Sinks](#sinks)
+- [Links](#links)
+- [(optional) Mapping](#optional-mapping)
+  - [No mapping: single, randomly-selected, daemon](#no-mapping-single-randomly-selected-daemon)
+  - [UUID-based mapping](#uuid-based-mapping)
 
 ------
 
 The data flow descriptor tells Zenoh-Flow how to _deploy_ the application. It provides the following information:
 - which nodes are involved and where to find their descriptors,
 - how the nodes are connected,
-- where the nodes should run.
+- (optionally) where the nodes should run.
 
-Below is a simple data flow descriptor that we will use to explain the different sections that compose it. Optional sections are indicated as such.
+Below is a simple data flow descriptor that we will use to explain the different sections. Optional sections are indicated as such.
 
 ```yaml
-id: my-first-flow
+name: my-first-flow
 
 # (optional)
 vars:
-  BASE_PATH: /home/zenoh/my-first-flow/nodes
-  
+  BASE_PATH: file:///home/zenoh/my-first-flow/nodes
+
+
 # (optional)
 configuration:
   default_timeout: 5
-  
+
+
 sources:
-- id: foo
-  descriptor: "file://{{ BASE_PATH }}/foo.yml"
-    
+  - id: source
+    library: "{{ BASE_PATH }}/libsource.so"
+    outputs:
+      - out
+
+  # For convenience, the descriptor of a node can reside in a separate file.
+  # - id: source-ext
+  #   descriptor: "{{ BASE_PATH }}/source.yml"
+
+  - id: zenoh-builtin-sub
+    zenoh-subscribers:
+      sub: "my-first-flow/in"
+      # Multiple subscribers are supported.
+      # sub2: "my-first-flow/in2"
+
+
 operators:
-- id: bar
-  descriptor: "file://{{ BASE_PATH }}/bar.yml"
-    
+  - id: operator
+    library: "{{ BASE_PATH }}/liboperator.so"
+    inputs:
+      - in
+      - in-sub
+    outputs:
+      - out
+      - out-pub
+
+  # For convenience, the descriptor of a node can reside in a separate file.
+  # - id: operator-ext
+  #   descriptor: "{{ BASE_PATH }}/operator.yml"
+
+
 sinks:
-- id: baz
-  descriptor: "file://{{ BASE_PATH }}/baz.yml"
-    
+  - id: sink
+    library: "{{ BASE_PATH }}/libsink.so"
+    inputs:
+      - in
+
+  # For convenience, the descriptor of a node can reside in a separate file.
+  # - id: sink-ext
+  #   descriptor: "{{ BASE_PATH }}/baz.yml"
+
+  - id: zenoh-builtin-pub
+    zenoh-publishers:
+      pub: "my-first-flow/out"
+      # Multiple publishers are supported.
+      # pub2: "my-first-flow/out2"
+
+
 links:
 - from:
-    id: foo
+    id: source
     output: out
   to:
-    id: bar
+    id: operator
     input: in
+
 - from:
-    id: bar
+    id: zenoh-builtin-sub
+    output: sub
+  to:
+    id: operator
+    input: in-sub
+
+- from:
+    id: operator
     output: out
   to:
-    id: baz
+    id: sink
     input: in
-    
+
+- from:
+    id: operator
+    output: out-pub
+  to:
+    id: sink
+    input: pub
+
+
 # (optional)
 mapping:
-  foo: Abondance
-  bar: Brie
-  baz: Camembert
+  e891b621-8e4d-44ab-84ac-eeb6d92e5120:
+    - source
+    - sink
+  2374cd39-a46f-4aaf-9a66-0b64e41f6068:
+    - operator
+  1231c70a-a309-47c3-a6d1-5c9370eed0f5:
+    - source-builtin-sub
+    - sink-builtin-pub
 ```
 
 Let us now explain what each section does.
 
 ## (optional) Vars
 
-This section is used to tell Zenoh-Flow how to do string replacements in this descriptor (and only this one). More details can be found [here](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Vars-(v0.4.0)).
+This section is used to tell Zenoh-Flow how to do string replacements in this descriptor (and only this one). More details can be found [here](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Vars).
 
 ## (optional) Configuration
 
 This section allows passing a dictionary of key-value pairs to all the nodes involved. This can be useful, for instance, to run several times the same node but with slightly different parameters or to modify the behaviour of a node without having to recompile it.
 
-An in-depth explanation can be found [here](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Configuration-(v0.4.0)).
+More details can be found [here](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Configuration).
 
 ## Sources
 
-This section groups the declaration of all the sources used. Each declaration must specify:
-- a unique `id` (that can be different from the one used in the descriptor),
-- a `uri` indicating where to find the descriptor,
-- (optional) a `configuration` section that will only apply to this source and potentially override the configuration present in its descriptor.
+This section groups the declaration of all the sources used.
 
-The `id`s used in this section will override those present in the descriptors. They are also the `id` expected in the `links` section.
+Zenoh-Flow supports 2 ways of declaring Sources: (i) *inline* within the data flow descriptor and (ii) in an *external* file. In the data flow descriptor above, the external declaration `source-ext` has been commented out.
+
+An inline or external declaration contains:
+- a `library` indicating where to find the shared library containing the implementation of the Source,
+- (optional) a `configuration` of key-value pairs to pass to the implementation at run-time,
+- the names of the `outputs`.
+
+An `id` must be associated to a Source declaration (inline or external) to make it unique within this data flow application.
+
+Lastly, as illustrated with the `source-builtin-sub` Source, Zenoh-Flow facilitates the use of Zenoh subscribers acting as Sources through a specific declaration containing (in addition to an `id`) a single section `zenoh-subscribers`.
 
 ## Operators
 
-The same rule apply as for the Sources (and the Sinks).
+The same rules apply as for the Sources (and the Sinks), with the only difference that an Operator declaration must contain an `inputs` **and** an `outputs` section.
 
 ## Sinks
 
-The same rule apply as for the Sources (and the Operators).
+The same rule apply as for the Sources (and the Operators), with the only difference that a Sink declaration must only contain an `inputs` section.
+
+Similarly to the built-in subscribers for Sources, Zenoh-Flow facilitates the use of Zenoh *publishers* acting as Sinks through a specific declaration containing (in addition to an `id`) a single section `zenoh-publishers`.
+
 
 ## Links
 
@@ -103,9 +172,7 @@ Hence, each link is composed of two subsections:
 - a `to` subsection that contains:
   - the `id` of the node which is receiving data,
   - the `input`.
-  
-:warning: _The `id` of a node is found in the data flow descriptor while the `input` and `output` are found in the descriptor of the node._
-  
+
 The following description connects the output `out` of `foo` to the input `in` of `bar`:
 
 ```yaml
@@ -117,31 +184,9 @@ The following description connects the output `out` of `foo` to the input `in` o
     input: in
 ```
 
-Given that are possibly multiple links in a data flow, Zenoh-Flow expects a list and thus each link must be prepended by a dash:
-
-```yaml
-links:
-
-# Link from foo to bar
-- from:
-    id: foo
-    output: out
-  to:
-    id: bar
-    input: in
-
-# Link from bar to baz
-- from:
-    id: bar
-    output: out
-  to:
-    id: baz
-    input: in
-```
-
-:bulb: Zenoh-Flow will check the validity of links before instantiating a flow. In particular, it will ensure that:
+:bulb: Zenoh-Flow will check the validity of links before instantiating a data flow. In particular, it will ensure that:
 1. all links go from an output to an input,
-1. the output and input of the same link have the same type (or at least one of these types has the special value `_any_`),
+1. an input only receives data from a single output,
 1. all ports are connected --- i.e. no node has an input or an output that is not connected.
 
 There are no additional constraints on the links: loops are accepted, the same output can go to multiple inputs, several outputs can go to the same input, etc.
@@ -154,9 +199,9 @@ Zenoh-Flow leverages this section to control on which daemons the different part
 
 If the `mapping` section is absent, Zenoh-Flow will default to running all the nodes on one daemon. This daemon is randomly selected if several are available.
 
-### Name-based mapping
+### UUID-based mapping
 
-At this stage of the development of Zenoh-Flow, to deploy a data flow, each daemon must have access to the shared library or scripts. In other words, the `uri` field in the descriptor file of the node must point to an accessible location on the file system where the daemon is running.
+At this stage of the development of Zenoh-Flow, to deploy a data flow, each daemon must have access to the shared library or scripts. In other words, the `library` field in the descriptor file of the node must point to an accessible location on the file system where the daemon is running.
 
 The same holds for the `descriptor` fields pointing to the descriptors.
 
@@ -166,16 +211,21 @@ Assuming that the paths are correct and the implementations present on the devic
 
 ```yaml
 mapping:
-  my-source: foo
-  my-operator: bar
-  my-sink: baz
+  e891b621-8e4d-44ab-84ac-eeb6d92e5120:
+    - source
+    - sink
+  2374cd39-a46f-4aaf-9a66-0b64e41f6068:
+    - operator
+  1231c70a-a309-47c3-a6d1-5c9370eed0f5:
+    - source-builtin-sub
+    - sink-builtin-pub
 ```
 
 The above `mapping` indicates that:
-- the node whose id is equal to `my-source` should run on the daemon whose name is equal to `foo`,
-- the node whose id is equal to `my-operator` should run on the daemon whose name is equal to `bar`,
-- the node whose id is equal to `my-sink` should run on the daemon whose name is equal to `baz`.
+- the node whose id is equal to `source` and `sink` should run on the daemon whose UUID is equal to `e891b621-8e4d-44ab-84ac-eeb6d92e5120`,
+- the node whose id is equal to `operator` should run on the daemon whose UUID is equal to `2374cd39-a46f-4aaf-9a66-0b64e41f6068`,
+- the node whose id is equal to `source-builtin-sub` and `sink-builtin-pub` should run on the daemon whose name is equal to `1231c70a-a309-47c3-a6d1-5c9370eed0f5`.
 
-The ids are given to the nodes in the data flow descriptor. The names are given to the daemons in their respective configuration file.
+The ids are given to the nodes in the data flow descriptor. The UUID can be given to the daemons in their respective configuration file and are, otherwise, randomly generated when the Daemon is started.
 
 :warning: _All nodes that are absent from the mapping will run, by default, on the randomly selected daemon!_
