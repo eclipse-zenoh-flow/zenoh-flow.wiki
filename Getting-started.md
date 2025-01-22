@@ -57,7 +57,7 @@ Let us see next how to write their descriptor and implement them.
 A Source has to expose in its descriptor the following:
 - An `id`: an identifier, unique within this data flow.
 - (optional) A `description`: a human-readable summary of what the Source does.
-- A `uri`: where a Zenoh-Flow Daemon can find the shared library.
+- A `library`: where a Zenoh-Flow Daemon can find the shared library.
 - Its `outputs`: a list of identifiers. (⚠️ Two `outputs` cannot share the same identifier.)
 
 To illustrate, the descriptor of the `zenoh-sub` could be:
@@ -67,7 +67,7 @@ id: zenoh-sub
 
 description: A Zenoh Subscriber.
 
-uri: file:///path/to/target/debug/libzenoh_sub.so
+library: file:///path/to/target/debug/libzenoh_sub.so
 
 outputs:
   - hello
@@ -85,7 +85,7 @@ Then, to create a Source two traits must be implemented:
 Similarly, an Operator has to expose:
 - An `id`: an identifier, unique within this data flow.
 - (optional) A `description`: a human-readable summary of what the Operator does.
-- A `uri`: where a Zenoh-Flow Daemon can find the shared library.
+- A `library`: where a Zenoh-Flow Daemon can find the shared library.
 - Its `inputs`: a list of identifiers. (⚠️ Two `inputs` cannot share the same identifier.)
 - Its `outputs`: a list of identifiers. (⚠️ Two `outputs` cannot share the same identifier.)
 
@@ -97,7 +97,7 @@ id: greetings-maker
 # Do not forget to change the extension depending on your operating system!
 # Linux  -> .so
 # Mac OS -> .dylib
-uri: file:///path/to/target/debug/libgreetings_maker.so
+library: file:///path/to/target/debug/libgreetings_maker.so
 
 inputs:
   - name
@@ -117,7 +117,7 @@ You can browse our implementation of the Greetings Maker operator [here](https:/
 Finally, a Sink has to expose:
 - An `id`: an identifier, unique within this data flow.
 - (optional) A `description`: a human-readable summary of what the Operator does.
-- A `uri`: where a Zenoh-Flow Daemon can find the shared library.
+- A `library`: where a Zenoh-Flow Daemon can find the shared library.
 - Its `inputs`: a list of identifiers. (⚠️ Two `inputs` cannot share the same identifier.)
 
 To illustrate, the descriptor of the `file-writer` could be:
@@ -128,7 +128,7 @@ id: file-writer
 # Do not forget to change the extension depending on your operating system!
 # Linux   -> .so
 # Mac OS  -> .dylib
-uri: file:///absolute/path/to/target/debug/libfile_writer.so
+library: file:///absolute/path/to/target/debug/libfile_writer.so
 
 inputs:
   - in
