@@ -258,13 +258,13 @@ That's it! The description of our application is complete, all that is left is t
 _Provided that the paths, ports and links are correct in the `data-flow.yaml` file_ (i.e. adapted to your machine), we can ask our running Zenoh-Flow daemon to launch our application:
 
 ```shell
-./target/release/zfctl instance create getting-started.yaml
+cargo run --release -p zfctl -- instance create getting-started.yaml
 ```
 
 This command will output the unique identifier associated to this instance of your data flow. You can then use it to query its status:
 
 ```shell
-./target/release/zfctl instance -n alice status <instance-uuid>
+cargo run --release -p zfctl -- instance -n alice status <instance-uuid>
 ```
 
 If you see an output akin to:
@@ -280,7 +280,7 @@ If you see an output akin to:
 It indicates that the data flow was correctly *loaded* on the Zenoh-Flow Daemon, whose unique identifier is `9d3d97157a1f5bf148b6e7bef57c0ec5`. However, *loaded* does not mean that the data flow is active, for that we need to tell the Zenoh-Flow Daemon to *start* it:
 
 ```shell
-./target/release/zfctl instance -n alice start <instance-uuid>
+cargo run --release -p zfctl -- instance -n alice start <instance-uuid>
 ```
 
 If you query again the status of the data flow you will see something akin to:
@@ -319,5 +319,5 @@ Hello, Alice!
 To stop it, you can send the following command:
 
 ```shell
-./target/release/zfctl instance -n alice abort <instance-uuid>
+cargo run --release -p zfctl -- instance -n alice abort <instance-uuid>
 ```
