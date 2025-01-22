@@ -105,7 +105,7 @@ impl Source for MySource {
         let output = outputs
                 .take("output")
                 .expect("No output named 'output' found")
-                // The method `typed` allows automatically deserialising data if it comes from a
+                // The method `typed` allows automatically serialising data if it goes to a
                 // node located on another process. It will call the provided closure.
                 .typed(|buffer, data: &String| todo!()),
         Ok(MySource { output })
