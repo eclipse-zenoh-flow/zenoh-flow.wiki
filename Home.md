@@ -44,7 +44,7 @@ If you would like to implement some nodes in Python, you have to perform additio
 Start by launching a Zenoh-Flow Daemon:
 
 ```shell
-cargo run -p zfctl -- daemon start alice
+cargo run --release -p zfctl -- daemon start alice
 ```
 
 The above command will name that Daemon `alice`.
@@ -52,7 +52,7 @@ The above command will name that Daemon `alice`.
 Then check that you can query it by running:
 
 ```shell
-cargo run -p zfctl -- daemon list
+cargo run --release -p zfctl -- daemon list
 ```
 
 If you see an output similar to this:
@@ -126,7 +126,7 @@ The above command will name that Daemon `zenoh-plugin-test`.
 Then check that you can query it by running:
 
 ```shell
-cargo run -p zfctl -- daemon list
+cargo run --release -p zfctl -- daemon list
 ```
 
 If you see an output similar to this:
