@@ -1,71 +1,58 @@
-
-For easy reuse and combination of Operators (and only Operators, for now), Zenoh-Flow supports
-_Composite Operator_ descriptor. The purpose is to merge several Operators in a single descriptor
-file, producing a "meta"-Operator that can be used in a data flow descriptor.
+To facilitate the reuse and combination of Operators (and only Operators), Zenoh-Flow supports _Composite Operator_ descriptor. The purpose is to merge several Operators in a single descriptor file, producing a "meta"-Operator that can be used in a data flow descriptor.
 
 For the sake of explanation, let us assume that you already implemented the following two operators:
-1. an operator that receives a float and subtract a constant (configured through its
-   `configuration`) to it,
+1. An operator that receives a float and subtracts a constant to it:
    
    ```yaml
-   id: subtract
+   description: subtract a configurable constant
 
    vars:
-     BASE_PATH: /home/zenoh/dev/nodes
-     LIB_PATH: target/release/lib
+     BASE_PATH: file:///home/zenoh-flow/nodes
      DLL_EXTENSION: so
    
    configuration:
      constant: 0
      
    inputs:
-   - id: in
-     type: float
+   - in
    
    outputs:
-   - id: out
-     type: float
+   - out
      
-   uri: "file://{{ BASE_PATH }}/subtract/{{ LIB_PATH }}subtract.{{ DLL_EXTENSION }}"
+   library: "{{ BASE_PATH }}/subtract/libsubtract.{{ DLL_EXTENSION }}"
    ```
-1. an operator that receives a float and divides it by a constant (also configured through its
-   `configuration`).
+1. An operator that receives a float and divides it by a constant:
    
    ```yaml
-   id: divide
+   description: divide by a configurable constant
    
    vars:
-     BASE_PATH: /home/zenoh/dev/nodes
-     LIB_PATH: target/release/lib
+     BASE_PATH: file:///home/zenoh-flow/nodes
      DLL_EXTENSION: so
    
    configuration:
      constant: 1
      
    inputs:
-   - id: in
-     type: float
+   - in
      
    outputs:
-   - id: out
-     type: float
+   - out
      
-   uri: "file://{{ BASE_PATH }}/divide/{{ LIB_PATH }}divide.{{ DLL_EXTENSION }}"
+   library: "{{ BASE_PATH }}/divide/libdivide.{{ DLL_EXTENSION }}"
    ```
 
-Leveraging these two operators, we could easily create an Operator that [converts a temperature
-expressed in Fahrenheit to
-Celsius](https://www.metric-conversions.org/temperature/fahrenheit-to-celsius.htm):
+Leveraging these two operators, we could easily create an Operator that [converts a temperature expressed in Fahrenheit to Celsius](https://www.metric-conversions.org/temperature/fahrenheit-to-celsius.htm):
 1. we first subtract 32,
 1. we then divide the result by 1.8.
 
 Which would give the composite operator:
 
 ```yaml
-id: fahrenheit-to-celsius
+description: fahrenheit-to-celsius conversion combining the subtract and divide Operators
 
 vars:
-  BASE_PATH: /home/zenoh/dev/nodes
+  BASE_PATH: file:///home/zenoh-flow/nodes
 
 inputs:
 - id: in-f2c
@@ -79,13 +66,24 @@ outputs:
   
 operators:
 - id: subtract
-  descriptor: "file://{{ BASE_PATH }}/subtract/subtract.yaml"
   configuration:
     constant: 32
+  descriptor: "{{ BASE_PATH }}/subtract/subtract.yaml"
+
 - id: divide
-  descriptor: "file://{{ BASE_PATH }}/divide/divide.yaml"
+  descriptor: "{{ BASE_PATH }}/divide/divide.yaml"
   configuration:
     constant: 1.8
+
+# Inline declaration of Operators are also supported:
+# - id: inline
+#   configuration:
+#     foo: 42
+#   library: "{{ BASE_PATH }}/inline/libinline.{{ DLL_EXTENSION }}"
+#   inputs:
+#     - in
+#   outputs:
+#     - out
   
 links:
 - from:
@@ -96,11 +94,10 @@ links:
     input: in
 ```
 
-As one can see, the descriptor is a mix between that of a data flow and an Operator:
-- like a data flow descriptor, it has an `operators` and a `links` section,
-- like an Operator descriptor, it has an `inputs` and an `outputs` section.
+As one can see, the descriptor of a Composite Operator is a mix between that of a data flow and an Operator:
+- like a data flow descriptor, it has an `operators` and a `links` sections,
+- like an Operator descriptor, it has an `inputs` and an `outputs` sections.
 
-The `inputs` and `outputs` sections differ to regular Nodes in that they must specify an `id`. These
-`id` are the ones that must be use in a data flow (or other composite Operator).
+The `inputs` and `outputs` sections differ to regular Nodes in that they must specify an `id`. These `id` are the ones that must be use in a data flow (or other composite Operator).
 
 
