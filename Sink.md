@@ -1,28 +1,20 @@
-In Zenoh-Flow, a Sink receives data from upstream Sources or Operators. A Sink typically connects a
-data flow to the "outside world": by, for example, writing the result of previous computations to a
-database. In the object detection pipeline scenario, the Sink would be the node that outputs what
-was detected.
-
-There are — for now — two ways to create a Sink in Zenoh-Flow, depending on the programming
-language you favor:
-- A shared library (Rust).
-- A script (Python).
+In Zenoh-Flow, a Sink receives data from upstream Sources or Operators. A Sink typically connects a data flow to the "outside world": by, for example, writing the result of previous computations to a database. In the object detection pipeline scenario, the Sink would be the node that outputs what was detected.
 
 For Zenoh-Flow to be able to load our Sink, it must be accompanied by a descriptor.
 
 ## Descriptor
 
-The content of the descriptor is relatively straight-forward, it must specify:
-1. an id (for display purposes),
-1. _[optional]_ some [configuration](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Configuration-(v0.4.0)),
-1. _[optional]_ some [vars](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Vars-(v0.4.0)),
-1. its input(s) --- i.e. the data it requires,
-1. an uri --- i.e. where to find its actual implementation.
+The content of the descriptor for a Sink is as follows:
+1. _(optional)_ a `description`,
+1. _(optional)_ some [configuration](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Configuration),
+1. _(optional)_ some [vars](https://github.com/eclipse-zenoh/zenoh-flow/wiki/Vars),
+1. its `inputs` --- i.e. the data it requires,
+1. a `library` --- i.e. where to find its actual implementation.
 
-Below is a descriptor fit for the code we are going to write next:
+Below is a valid descriptor that matches the code we are going to write next:
 
 ```yaml
-id: my-sink
+description: my implementation of a Sink
 
 # This configuration is not used and serves as an example.
 configuration:
@@ -33,15 +25,12 @@ vars:
   FOO: not-used
   
 inputs:
-  - id: input
-    type: String
+  - input
 
 # Linux:
-uri: file:///absolute/path/to/the/implementation/libmy_sink.so
+library: file:///absolute/path/to/the/implementation/libmy_sink.so
 # MacOS:
-# uri: file:///absolute/path/to/the/implementation/libmy_sink.dylib
-# Windows:
-# uri: file:///absolute/path/to/the/implementation/my_sink.dll
+# library: file:///absolute/path/to/the/implementation/libmy_sink.dylib
 ```
 
 ## Shared library
@@ -58,14 +47,11 @@ be dynamically loaded:
 ```toml
 [dependencies]
 async-trait = "0.1.50"  # Zenoh-Flow’s nodes traits are asynchronous
-zenoh-flow = { git = "https://github.com/ZettaScaleLabs/zenoh-flow.git", branch = "dev/v0.4.0" }
+zenoh-flow-nodes = { git = "https://github.com/eclipse-zenoh-flow/zenoh-flow.git" }
 
 [lib]
 crate-type=["cdylib"]
 ```
-
-⚠️ _Once we release 0.4.0 on crates.io, the Zenoh-Flow dependency will simply be `zenoh-flow =
-"0.4"`._
 
 Now modify `lib.rs` to (i) implement the Zenoh-Flow traits and (ii) include your logic.
 
@@ -73,7 +59,7 @@ Below you can find commented boilerplate code to do (i).
 
 ```rust
 use async_trait::async_trait;
-use zenoh_flow::prelude::*;
+use zenoh_flow_nodes::prelude::*;
 
 // MySink is where you implement your business' logic.
 //
@@ -116,7 +102,12 @@ impl Sink for MySink {
         // whose keys match what was defined in the descriptor file.
         mut inputs: Inputs,
     ) -> Result<Self> {
-        let input = inputs.take("input").expect("No input named 'input' found");
+        let input = inputs
+                .take("input")
+                .expect("No input named 'input' found")
+                // The method `typed` allows automatically deserialising data if it comes from a
+                // node located on another process. It will call the provided closure.
+                .typed(|bytes| todo!());
         Ok(MySink { input })
     }
 }

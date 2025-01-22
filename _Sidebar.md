@@ -22,7 +22,7 @@
 * Node Implementation
   * [Source](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Source)
   * [Operator](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Operator)
-<!--   * [Sink](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Sink) -->
+  * [Sink](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Sink)
 
 * [Zenoh-Flow Daemon](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Daemon)
   * [Setting the Zenoh-Flow Daemon UUID](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Daemon#setting-the-zenoh-flow-daemon-uuid)
