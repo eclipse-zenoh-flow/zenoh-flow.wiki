@@ -201,6 +201,9 @@ If the `mapping` section is absent, Zenoh-Flow will default to running all the n
 
 ### UUID-based mapping
 
+> [!NOTE]
+> See [this section](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Daemon#setting-the-zenoh-flow-daemon-uuid) of the Zenoh-Flow Daemon configuration to see how to control the UUID assigned to a Zenoh-Flow Daemon.
+
 At this stage of the development of Zenoh-Flow, to deploy a data flow, each daemon must have access to the shared library or scripts. In other words, the `library` field in the descriptor file of the node must point to an accessible location on the file system where the daemon is running.
 
 The same holds for the `descriptor` fields pointing to the descriptors.
