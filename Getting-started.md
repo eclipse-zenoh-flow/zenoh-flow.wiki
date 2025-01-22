@@ -67,7 +67,7 @@ id: zenoh-sub
 
 description: A Zenoh Subscriber.
 
-library: file:///path/to/target/debug/libzenoh_sub.so
+library: file:///path/to/libzenoh_sub.so
 
 outputs:
   - hello
@@ -97,7 +97,7 @@ id: greetings-maker
 # Do not forget to change the extension depending on your operating system!
 # Linux  -> .so
 # Mac OS -> .dylib
-library: file:///path/to/target/debug/libgreetings_maker.so
+library: file:///path/to/libgreetings_maker.so
 
 inputs:
   - name
@@ -128,7 +128,7 @@ id: file-writer
 # Do not forget to change the extension depending on your operating system!
 # Linux   -> .so
 # Mac OS  -> .dylib
-library: file:///absolute/path/to/target/debug/libfile_writer.so
+library: file:///path/to/libfile_writer.so
 
 inputs:
   - in
