@@ -19,8 +19,8 @@
     * [Inputs and/or Outputs](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Node-descriptor#inputs-and-outputs)
   * [Composite Operator](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Composite-operator)
 
-<!-- * Node Implementation -->
-<!--   * [Source](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Source) -->
+* Node Implementation
+  * [Source](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Source)
 <!--   * [Operator](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Operator) -->
 <!--   * [Sink](https://github.com/eclipse-zenoh-flow/zenoh-flow/wiki/Sink) -->
 
