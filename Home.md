@@ -92,7 +92,7 @@ To do so we need to modify the `plugins` section of its configuration and add th
 The second step is to inform the Zenoh router on where to find the shared library object. A Zenoh router uses the value of the configuration parameter `search_dirs` to look for libraries. To modify this value, either (i) use the command line option `--plugin-search-dir` like so:
 
 ```shell
-$ /path/to/zenohd --plugin-search-dir /path/to/zenoh-flow/target/release -c zenoh-config.json
+/path/to/zenohd --plugin-search-dir /path/to/zenoh-flow/target/release -c zenoh-config.json
 ```
 
 Or (ii) modify the section *`plugins_loading`* of the Zenoh configuration:
@@ -108,7 +108,7 @@ Or (ii) modify the section *`plugins_loading`* of the Zenoh configuration:
 The last remaining step is to launch the Zenoh router that will in turn launch the Zenoh-Flow plugin.
 
 ```shell
-$ /path/to/zenohd -c /path/to/zenoh-configuration.json
+/path/to/zenohd -c /path/to/zenoh-configuration.json
 ```
 
 > [!NOTE]
@@ -116,9 +116,9 @@ $ /path/to/zenohd -c /path/to/zenoh-configuration.json
 >
 > You can alternatively do everything through command-line options like so:
 > ```bash
-> $ /path/to/zenohd \
->       --cfg='plugins/zenoh_flow:{name:"zenoh-plugin-test"}' \
->       --plugin-search-dir /path/to/zenoh-flow/target/release/
+> /path/to/zenohd \
+>     --cfg='plugins/zenoh_flow:{name:"zenoh-plugin-test"}' \
+>     --plugin-search-dir /path/to/zenoh-flow/target/release/
 > ```
 
 The above command will name that Daemon `zenoh-plugin-test`.
